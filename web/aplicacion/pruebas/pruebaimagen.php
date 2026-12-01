@@ -1,7 +1,7 @@
 <?php
 
 include_once(dirname(__FILE__) . "/../../cabecera.php");
-require_once (RUTABASE."/scripts/libreria/funcionesVarias.php");
+require_once (RUTABASE."/scripts/librerias/funcionesVarias.php");
 
 //controlador
 
@@ -11,8 +11,7 @@ $barra = [
         "LINK" => "/index.php",
     ],
     [
-        "TEXTO" => "prue imagen",
-        "LINK" => ""
+        "TEXTO" => "prue imagen"
     ],
 ];
 
@@ -39,7 +38,7 @@ if (isset($_GET["descargar"]))
     {
         $imagen=imagecreatefromjpeg($nombreFichero);
         $color=imagecolorallocate($imagen,255,255,255);
-        imagechar($imagen,2,10,150,"marca agua",$color);
+        imagestring($imagen,2,10,150,"marca agua",$color);
         header('Content-Disposition:attachment;filename="imagen.jpg"');
         imagejpeg($imagen);
         exit;

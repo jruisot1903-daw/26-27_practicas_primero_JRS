@@ -42,7 +42,10 @@ function cuerpo()
     <a href="clases.php">clases</a><br>
     <a href="pagformulario.php">ejemplo de formulario</a><br>
     <a href="cargapagina.php">ejemplo de como cargar otra página</a><br>
-    <a href="pruebaficheros.php">PruebaFicheros</a>
-    <a href="pruebaimagen.php">Pruebaimagen</a>
+    <a href="pruebaficheros.php">prueba de ficheros</a><br>
+    <a href="pruebaimagen.php">prueba de imagen</a><br>
+    <a href="pruebacookie-sesion.php">prueba de cookies y sesiones</a><br>
+    <a href="prue_bd.php">prueba bd</a><br>
+
 <?php
 }
