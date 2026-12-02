@@ -13,7 +13,40 @@ $servidor=getenv("MYSQL_SERVIDOR");;
 $basedatos=getenv("MYSQL_DATABASE");
 
 
+// generar la consulta para una tabla
+
+// valores iniciales para la consulta
+$sentSelect = "*";
+$sentFrom = "personas";
+$sentWhere = "";
+$sentOrder = "nombre";
+
+// miro si hay filtrado
+
+if(isset($_POST["f"])){
+    $nombre = $_POST["nombre"]??"";
+
+    if($nombre){
+        $nombre = mb_strtoupper($nombre);
+        $sentWhere = "upper(nombre) regexp '.*$nombre.*'";
+    }
+}
+
+// relleno sentencia
+$sentencia = "SELECT $sentSelect ".
+             "from $sentFrom ";
+    if($sentWhere){
+        $sentencia .=" where $sentWhere"; 
+    }  
+
+    if($sentOrder){
+        $sentencia .= " order by $sentOrder";
+    }
+
 $bd = mysqli_connect($servidor, $usuario, $contrasenia,$basedatos);
+
+$consulta = mysqli_query($bd,$sentencia);
+
 if (!$bd || $bd->connect_errno)
     {
         paginaerror("No se ha podido conectar a la base de datos");
@@ -21,13 +54,16 @@ if (!$bd || $bd->connect_errno)
     }
 $bd->set_charset("utf8");
 
-$consulta = mysqli_query($bd, "SELECT * from personas ");
+// $consulta = mysqli_query($bd, "SELECT * from personas ");
 
 $filas=[];
 while ($fila = mysqli_fetch_assoc($consulta))
     {
-        $fila["enlace"]="<a href=\abrir.php?id={$fila["id_persona"]}\">".
+        $fila["enlace"]="<a href=\"abrir.php?id={$fila["id_persona"]}\">".
                         "<img src=\"/imagenes/24x24/ver.png\" alt=\"ver\">".
+                        "</a>".
+                        "<a href=\"modificar.php?id={$fila["id_persona"]}\">".
+                        "<img src=\"/imagenes/24x24/modificar.png\" alt=\"ver\">".
                         "</a>";
 
         $filas[]=$fila;
@@ -59,6 +95,12 @@ function cabecera()
 function cuerpo(array $f)
 {
 ?>
+    <br><br>
+    Criterios de filtrado<br>
+    <form action="" method="post">
+        nombre: <input type="text" name="nombre"><br>
+        <input type="submit" value="filtrar" name="f">
+    </form>
     <br><br>
     <table>
         <thead>
